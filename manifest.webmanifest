@@ -1,0 +1,17 @@
+{
+  "name": "Vega — 寫作與知識工作站",
+  "short_name": "Vega",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f3f5f8",
+  "background_color": "#f3f5f8",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

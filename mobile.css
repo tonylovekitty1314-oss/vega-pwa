@@ -1,0 +1,126 @@
+html.vega-web .app-root .tb-win-controls { display: none }
+html.vega-web .app-root .agy-titlebar { -webkit-app-region: no-drag }
+html.vega-web .app-root .mm-canvas { touch-action: none }
+html.vega-web .app-root :is(.vega-menu,.vega-list,.vega-links,.vega-pair-btn) {
+  color: var(--accent); font: 600 13px var(--font-ui,system-ui); padding: 8px; white-space: nowrap;
+  background: var(--accent-soft); border-radius: 9px; flex: none;
+}
+html.vega-web .vega-auth {
+  position: fixed; inset: 0; z-index: 4000; overflow-y: auto; display: flex;
+  background: radial-gradient(ellipse at top left,#dce9ee,transparent 70%),#f3f5f8;
+  padding: max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));
+}
+html.vega-web .vega-card {
+  margin: auto; width: min(100%,360px); border-radius: 22px; padding: 28px; background: #fff;
+  border: 1px solid #dce4ea; box-shadow: 0 14px 60px #20395415; color: #1b2c40; box-sizing: border-box;
+  font: 15px/1.55 system-ui,sans-serif; text-align: left;
+}
+html.vega-web .vega-card :is(h1,h2) { font-size: 24px; letter-spacing: .02em; margin: 10px 0 4px }
+html.vega-web .vega-card p { color: #56677b; margin: 0 0 20px }
+html.vega-web .vega-card label { font-weight: 600; font-size: 14px }
+html.vega-web .vega-card :is(button,input) {
+  width: 100%; font: inherit; min-height: 44px; padding: 8px 12px; border-radius: 10px;
+  background: #eff3f7; border: 1px solid transparent; color: #27405d; box-sizing: border-box;
+}
+html.vega-web .vega-card input { margin: 6px 0; background: white; border-color: #bfcedc; user-select: text }
+html.vega-web .vega-card input:focus { outline: 2px solid #296875 }
+html.vega-web .vega-card .vega-tabs { display: flex; margin-bottom: 18px; border-radius: 12px; background: #eff3f7; padding: 3px }
+html.vega-web .vega-card button[aria-pressed=true] { background: white; box-shadow: 0 1px 4px #20395418; font-weight: 600 }
+html.vega-web .vega-card :is([type=submit],input + button) { background: #195665; color: white; font-weight: 600 }
+html.vega-web .vega-error { color: #b53232; min-height: 24px; font-size: 13px }
+html.vega-web .vega-pair { max-width: 92vw }
+html.vega-web .vega-pair::backdrop { background: #142c4080 }
+html.vega-web .vega-pair strong { font: 600 30px monospace; letter-spacing: .15em }
+html.vega-web .vega-pair button { margin-top: 10px }
+html :is(.vega-refresh,.vega-status) {
+  position: fixed; z-index: 850; left: 50%; transform: translateX(-50%); font-size: 13px;
+  border-radius: 24px; padding: 9px 16px; white-space: nowrap; color: white; background: #195665;
+  box-shadow: 0 3px 14px #0002; bottom: calc(70px + env(safe-area-inset-bottom));
+}
+html.vega-web .vega-status { bottom: auto; top: calc(50px + env(safe-area-inset-top)); pointer-events: none }
+html.vega-web .app-root :is(.vega-menu,.vega-list,.vega-links,.vega-shade) { display: none }
+
+@media (pointer: coarse), (max-width: 900px) {
+  html.vega-web :is(input, select, textarea):not(.chapter-textarea),
+  .app-root :is(input, select, textarea):not(.chapter-textarea) { font-size: 16px !important }
+}
+@media (max-width: 900px) {
+  html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent }
+  .app-root {
+    height: 100vh !important; height: 100dvh !important; --rail: calc(54px + env(safe-area-inset-bottom,0px));
+    padding-inline: env(safe-area-inset-left,0px) env(safe-area-inset-right,0px);
+  }
+  html.vega-kb-open .app-root { height: var(--vega-height,100dvh) !important; --rail: 0px }
+  html.vega-kb-open .app-root .nav-rail { display: none }
+  .app-root .agy-titlebar {
+    height: calc(48px + env(safe-area-inset-top,0px)); padding: env(safe-area-inset-top,0px) 10px 0;
+    gap: 6px; flex: none;
+  }
+  .app-root :is(.tb-crumb,kbd,.tb-action-btn[title^="Finesse"],.tb-search-pill span,.rail-btn[title="Toggle Sidebar"]) { display: none }
+  .app-root .tb-search-pill { width: 34px; height: 34px; padding: 0; justify-content: center; margin-left: auto }
+  .app-root .tb-action-btn { height: 34px; padding: 0 5px }
+  .app-root .tb-action-btn span:not(.sync-dot) { display: none }
+  .app-root .tb-action-btn .sync-dot { width: 12px; height: 12px }
+  .app-root .app-shell { transform: none !important }
+  .app-root .app-shell:has(.nav-rail) { padding-bottom: var(--rail) }
+  .app-root .nav-rail {
+    position: fixed; z-index: 500; inset: auto 0 0; width: 100%; height: var(--rail); flex-direction: row;
+    padding: 0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+    gap: 0; overflow-x: auto; overflow-y: hidden; border-top: 1px solid var(--border); scrollbar-width: none;
+  }
+  .app-root :is(.rail-items,.rail-bottom) { flex-direction: row; width: auto; flex: 1 0 auto; margin: 0; padding: 0; gap: 0; border: 0 }
+  .app-root .rail-btn { min-width: 44px; flex: 1; min-height: 44px; justify-content: center; font-size: 11px }
+  html.vega-web .app-root :is(.vega-menu,.vega-list,.vega-links,.vega-shade):not([hidden]) { display: block }
+  .app-root .vega-shade { position: fixed; z-index: 590; inset: 0; background: #07172975; width: 100%; height: 100% }
+  .app-root :is(.chapter-sidebar,.right-drawer,.notes-sidebar,.backlinks-pane) {
+    position: fixed; z-index: 600; top: 0; bottom: 0; left: 0; width: min(84vw,320px); min-width: 0;
+    height: auto; padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+    background: var(--bg-sidebar); box-shadow: 0 8px 28px #0002; animation: vega-open .18s ease-out;
+  }
+  .app-root :is(.right-drawer,.backlinks-pane) { left: auto; right: 0; --slide: 100% }
+  body:not([data-notes-drawer="list"]) .app-root .notes-sidebar,
+  body:not([data-notes-drawer="backlinks"]) .app-root .backlinks-pane { display: none }
+  @keyframes vega-open { from { transform: translateX(var(--slide,-100%)) } }
+  .app-root .note-toolbar { height: auto; gap: 4px; flex-wrap: wrap; padding: 6px 8px }
+  .app-root .note-meta-inputs { flex: 1 0 100%; order: -1 }
+  .app-root :is(.title-input,.folder-input,.note-right-tools,.note-edit-pane,.note-preview-pane) { min-width: 0 }
+  .app-root .folder-input { width: 32% }
+  .app-root .note-right-tools { gap: 4px }
+  .app-root .note-right-tools .seg-btn { padding: 5px; gap: 3px }
+  .app-root .note-right-tools .tb-chip span { display: none }
+  .app-root .note-right-tools .tb-chip { padding: 3px }
+  .app-root :is(.note-stage.split,.editor-stage.split) { flex-direction: column }
+  .app-root :is(.note-edit-pane,.note-preview-pane) { padding: 12px 16px; min-height: 0 }
+  .app-root .editor-toolbar { padding: 4px 8px; height: auto; gap: 4px; flex-wrap: wrap }
+  .app-root :is(.toolbar-center,.toolbar-right) { gap: 2px; flex-wrap: wrap; max-width: 100% }
+  .app-root .editor-toolbar .tb-chip { padding: 0 6px }
+  .app-root :is(.editor-pane,.preview-pane) { min-height: 0; min-width: 0; padding: 16px 16px 80px }
+  .app-root .editor-sheet { max-width: 100% !important; min-width: 0 }
+  .app-root .chapter-title-input { width: 100%; min-width: 0 }
+  .app-root .mm-canvas { touch-action: none }
+  .app-root :is(.mm-toolbar,.mm-subbar,.mm-actions) { flex-wrap: wrap; height: auto; padding: 6px; gap: 4px }
+  .app-root :is(.books-grid,.mid-grid,.two-col,.lang-cards,.font-grid) { grid-template-columns: 1fr }
+  .app-root :is(.shelf-header,.stats-header,.lore-header,.graph-toolbar) {
+    flex-direction: column; align-items: flex-start; gap: 10px; height: auto; padding-block: 8px;
+  }
+  .app-root :is(.cat-tabs,.graph-controls,.find-bar) { flex-wrap: wrap; height: auto }
+  .app-root .cat-tab { white-space: nowrap; padding: 7px 10px }
+  .app-root .editor-statusbar { flex-wrap: wrap; height: auto; gap: 2px; padding: 4px 10px; font-size: 11px }
+  .app-root :is(.status-left,.status-right) { gap: 4px; flex-wrap: wrap }
+  .app-root .editor-toolbar .glass-menu { position: fixed; top: calc(125px + env(safe-area-inset-top)); left: 10px; max-height: 56dvh; overflow-y: auto }
+  .app-root .kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .app-root :is(.bookshelf-view,.stats-view,.lore-view) { min-width: 0; padding: 16px }
+  .app-root .settings-shell, html.vega-web .settings-shell {
+    flex-direction: column; width: 96vw; max-width: 96vw; height: 88dvh; max-height: 88dvh;
+  }
+  .app-root .settings-nav, html.vega-web .settings-nav {
+    width: 100%; flex-direction: row; overflow-x: auto; padding: 8px; border-right: none;
+    border-bottom: 1px solid var(--border); align-items: center;
+  }
+  html.vega-web .settings-nav > * { flex: none; white-space: nowrap }
+  html.vega-web .settings-content { min-height: 0; overflow-wrap: anywhere }
+  html.vega-web .settings-shell :is(.two-col,.lang-cards,.font-grid) { grid-template-columns: 1fr }
+  html.vega-web :is(.modal-footer,.modal-header) { flex-wrap: wrap }
+  html.vega-web .modal-body { overflow-wrap: anywhere; padding: 12px }
+  html.vega-web .app-root .vega-ghost-pill { max-width: calc(100vw - 32px) }
+}

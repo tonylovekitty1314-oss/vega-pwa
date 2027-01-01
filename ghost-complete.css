@@ -1,0 +1,200 @@
+/* Retire the legacy assistant without hiding the lore or snapshot drawers. */
+.rail-btn[data-vg-drawer="ai"], .right-drawer:has(.ai-drawer),
+.editor-workspace .sel-pill { display: none !important }
+
+/* Scroll the text inside its native control, and the rendered sheet inside preview. */
+.editor-stage { --vg-bottom-space: clamp(240px, 38vh, 360px) }
+.editor-stage:has(.vega-ghost-dialog[open]) :is(.chapter-textarea, .preview-pane, .preview-pane .md-preview, .vega-ghost-mirror) {
+  line-height: var(--vg-preview-height, 2.1) !important;
+}
+.editor-stage .editor-pane { padding-bottom: 0 }
+.editor-stage .editor-pane > .editor-sheet { height: 100%; min-height: 0 }
+.editor-stage .editor-pane .chapter-textarea {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-anchor: none;
+  scroll-behavior: auto;
+  padding-bottom: calc(var(--vg-bottom-space) + var(--vg-extra-space, 0px));
+}
+.editor-stage .preview-pane { padding-bottom: var(--vg-bottom-space) }
+.editor-stage .preview-pane > .editor-sheet { height: max-content }
+.editor-stage .preview-pane .md-preview p {
+  line-height: inherit;
+  white-space: pre-wrap;
+  margin-block: .35em;
+}
+
+/* Use the surrounding editor's theme, including its paper and green variants. */
+.vega-ghost-mirror[hidden], .vega-ghost-pill[hidden], .vega-ghost-dialog [hidden] { display: none }
+.vega-ghost-mirror {
+  position: absolute;
+  z-index: 6;
+  box-sizing: border-box;
+  overflow: hidden;
+  overflow-anchor: none;
+  pointer-events: none;
+  user-select: none;
+  background: transparent;
+  color: transparent;
+  margin: 0;
+}
+.vega-ghost-mirror::after {
+  content: "";
+  display: block;
+  height: var(--vg-tail, 0px);
+}
+.vg-caret-meter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  visibility: hidden;
+  pointer-events: none;
+  contain: layout style paint;
+}
+.vega-ghost-suggestion {
+  color: color-mix(in srgb, var(--text-editor, CanvasText) 46%, transparent);
+}
+.vega-ghost-hint {
+  margin-inline-start: 8px;
+  padding: 2px 5px;
+  border: 1px solid var(--border, #8884);
+  border-radius: 5px;
+  background: var(--accent-soft, #8881);
+  color: var(--text-muted, GrayText);
+  font: 500 11px/1 var(--font-ui, system-ui);
+  letter-spacing: normal;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+.vega-ghost-pill, .vega-ghost-dialog {
+  --vg-surface: color-mix(in srgb, var(--bg-panel, Canvas) 90%, var(--bg-editor, Canvas));
+  --vg-ink: var(--text-main, CanvasText);
+  --vg-edge: var(--border, #8884);
+  --vg-accent: var(--accent, #4068d0);
+  font: 13px/1.5 var(--font-ui, system-ui);
+  color: var(--vg-ink);
+  border: 1px solid var(--vg-edge);
+  background: var(--vg-surface);
+  backdrop-filter: blur(20px);
+  -webkit-app-region: no-drag;
+}
+.vega-ghost-pill {
+  position: absolute;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 24px;
+  box-shadow: 0 3px 14px #0001;
+  color: var(--text-muted, GrayText);
+  user-select: none;
+}
+.vega-ghost-pill button, .vega-ghost-dialog button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.vega-ghost-pill button { border-radius: 18px; padding: 4px 10px; font-size: 12px }
+.vega-ghost-pill .vg-settings { font: 16px/1 "Segoe UI Symbol", sans-serif; padding: 5px 7px }
+.vega-ghost-pill small { margin-left: 6px; color: var(--text-muted, GrayText) }
+.vega-ghost-pill small:empty { display: none }
+.vega-ghost-pill [aria-pressed=true], .vega-ghost-dialog h2 span, .vega-ghost-dialog output {
+  color: var(--vg-accent);
+}
+.vega-ghost-pill button:hover, .vega-ghost-dialog button:hover { background: var(--bg-hover, #8882) }
+.vega-ghost-pill button:focus-visible, .vega-ghost-dialog :focus-visible {
+  outline: 2px solid var(--vg-accent);
+  outline-offset: 1px;
+}
+.vega-ghost-pill.is-busy .vg-toggle span {
+  display: inline-block;
+  animation: vg-breathe 1.2s ease-in-out infinite alternate;
+}
+@keyframes vg-breathe { to { opacity: .4; transform: scale(.8) } }
+@media (prefers-reduced-motion: reduce) {
+  .vega-ghost-pill.is-busy .vg-toggle span { animation: none; opacity: .55 }
+}
+
+/* Native modal supplies focus containment, Escape, and top-layer placement. */
+.vega-ghost-dialog {
+  width: min(420px, 92vw);
+  max-height: 90vh;
+  padding: 0;
+  margin: auto;
+  border-radius: 18px;
+  box-shadow: 0 24px 80px #0003;
+}
+.vega-ghost-dialog::backdrop { background: #080d1b66; backdrop-filter: blur(3px) }
+.vega-ghost-dialog form { padding: 22px 24px 24px }
+.vega-ghost-dialog :is(header, footer, .vg-label, .vg-key-row, .vg-enabled) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.vega-ghost-dialog h2 { font-size: 18px; margin: 0 }
+.vega-ghost-dialog button { padding: 8px 14px; font-weight: 600 }
+.vega-ghost-dialog .vg-close { font: 22px/1 system-ui; padding: 4px 8px }
+.vega-ghost-dialog .vg-label, .vega-ghost-dialog form > label { margin: 18px 0 7px }
+.vega-ghost-dialog label { display: block; font-weight: 600 }
+.vega-ghost-dialog .vg-saved {
+  color: var(--vg-accent);
+  background: var(--accent-soft, #8882);
+  font-size: 11px;
+  border-radius: 10px;
+  padding: 2px 7px;
+}
+.vega-ghost-dialog input:not([type=checkbox], [type=range]) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  font: 13px/1.5 var(--font-mono, monospace);
+  color: inherit;
+  background: var(--bg-editor, Canvas);
+  border: 1px solid var(--vg-edge);
+  border-radius: 8px;
+}
+.vega-ghost-dialog .vg-key-row { gap: 6px }
+.vega-ghost-dialog .vg-key-row button { flex: none; white-space: nowrap; padding-inline: 8px }
+.vega-ghost-dialog #vg-key::placeholder { font-family: system-ui, sans-serif; font-size: 12px }
+.vega-ghost-dialog .vg-model-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.vega-ghost-dialog .vg-model-preset {
+  padding: 5px 10px;
+  border: 1px solid var(--vg-edge);
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.vega-ghost-dialog .vg-model-preset[aria-pressed=true] {
+  color: var(--vg-accent);
+  border-color: currentColor;
+  background: color-mix(in srgb, var(--vg-accent) 12%, var(--vg-surface));
+  box-shadow: inset 0 0 0 .5px currentColor;
+}
+.vega-ghost-dialog p { margin: 7px 0 0; font-size: 12px; line-height: 1.65; color: var(--text-muted, GrayText) }
+.vega-ghost-dialog .vg-enabled { justify-content: flex-start }
+.vega-ghost-dialog input { accent-color: var(--vg-accent) }
+.vega-ghost-dialog input[type=range] { width: 100%; margin: 0 }
+.vega-ghost-dialog output { font-variant-numeric: tabular-nums; font-weight: 600 }
+.vega-ghost-dialog input[type=checkbox] { margin: 0; width: 15px; height: 15px }
+.vega-ghost-dialog .vg-status { color: var(--vg-accent); font-size: 12px; margin: 10px 0; min-height: 18px; overflow-wrap: anywhere }
+.vega-ghost-dialog .vg-test { border: 1px solid var(--vg-edge) }
+.vega-ghost-dialog .vg-save { background: var(--vg-accent); color: var(--bg-editor, white) }
+.vega-ghost-dialog .vg-save:hover { background: var(--vg-accent); filter: brightness(.92) }
+.vega-ghost-dialog button:disabled { opacity: .6; cursor: progress }
+
+.vega-ghost-pill button[hidden] { display: none !important }
+.vega-ghost-pill :is(.vg-accept, .vg-dismiss) { min-height: 36px; min-width: 36px; touch-action: manipulation }
+.vega-ghost-pill .vg-accept { background: var(--vg-accent); color: var(--accent-fg, white); font-weight: 600 }
+.vega-ghost-pill .vg-accept:hover { background: var(--vg-accent) }
